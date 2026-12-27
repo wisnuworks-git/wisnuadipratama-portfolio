@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Study — Wisnu</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="detail.css">
+</head>
+<body class="detail">
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="logo" href="index.html">Wisnu<span>.</span></a>
+    <a class="btn btn--small" href="index.html#projects">← Back to Projects</a>
+  </div>
+</header>
+<main id="detail"></main>
+<dialog id="zoom" aria-label="Enlarged image"><form method="dialog"><button class="btn btn--small">Close</button></form><img alt=""></dialog>
+
+<script type="module">
+const root = document.getElementById("detail");
+const raw = new URLSearchParams(location.search).get("id") || "lokality";
+const id = /^[a-z]+$/.test(raw) ? raw : "lokality";
+
+const map = (list = [], fn) => list.map(fn).join("");
+const figure = (img, label, desc, placeholder) => `
+  <figure class="shot">
+    ${label ? `<figcaption><strong>${label}</strong>${desc ? `<span>${desc}</span>` : ""}</figcaption>` : ""}
+    <button type="button" class="shot__frame" data-zoom aria-label="Enlarge image ${label || ""}">
+      <img src="${img}" alt="${label || placeholder || ""}" data-ph="${placeholder || ""}" loading="lazy">
+    </button>
+  </figure>`;
+
+const blocks = {
+  research: b => `
+    <h3>${b.heading}</h3><p>${b.intro}</p>
+    <ul class="notes">${map(b.findings, f => `<li><h4>${f.title}</h4><p>${f.desc}</p></li>`)}</ul>`,
+  problemDef: b => `
+    <h3>${b.heading}</h3><p>${b.intro}</p>
+    <div class="statement"><h4>Problem statement</h4><p>${b.statement}</p></div>
+    <ul class="notes notes--hmw">${map(b.hmw, h => `<li><h4>HMW</h4><p>${h}</p></li>`)}</ul>
+    <p class="highlight"><strong>Outcome:</strong> ${b.conclusion}</p>`,
+  problemsSolutions: b => `
+    <h3>${b.heading}</h3>
+    ${map(b.items, i => `
+      <div class="pair">
+        <div class="pair__problem"><small>${i.num}. Problem</small><h4>${i.problemTitle}</h4><p>${i.problemDesc}</p></div>
+        <div class="pair__solution"><small>${i.num}. Solution</small><h4>${i.solutionTitle}</h4><p>${i.solutionDesc}</p></div>
+      </div>`)}`,
+  imageSlot: b => `
+    <h3>${b.heading}</h3>${b.desc ? `<p>${b.desc}</p>` : ""}
+    ${b.images
+      ? `<div class="shots">${map(b.images, i => figure(i.img, i.label, i.desc, i.placeholder))}</div>`
+      : figure(b.img, "", "", b.placeholder)}`,
+  webMockup: b => `
+    <h3>${b.heading}</h3><p>${b.desc}</p>
+    <div class="browser"><span aria-hidden="true">● ● ●</span>
+      <button type="button" data-zoom aria-label="Enlarge mockup"><img src="${b.img}" alt="${b.alt}" loading="lazy"></button>
+    </div>`,
+  textBlock: b => `<h3>${b.heading}</h3><p>${b.desc}</p>`,
+  result: b => `
+    <h3>${b.heading}</h3><p>${b.intro}</p>
+    <div class="stats">${map(b.stats, s => `<div><strong>${s.value}</strong><span>${s.label}</span></div>`)}</div>
+    <ol class="notes">${map(b.outcomes, o => `<li><h4>${o.num}. ${o.title}</h4><p>${o.desc}</p></li>`)}</ol>`
+};
+
+function render(p) {
+  document.title = `${p.title} — Wisnu`;
+  document.body.dataset.project = p.id;
+  document.body.style.setProperty("--accent", p.accentColor);
+  document.body.style.setProperty("--accent-alt", p.secondaryColor);
+  if (p.surfaceColor) {
+    document.body.classList.add("has-surface");
+    document.body.style.setProperty("--surface", p.surfaceColor);
+  }
+  document.body.classList.toggle("is-light", !!p.accentInkColor); // warna utama terang (mis. kuning)
+  const d = p.details;
+
+  root.innerHTML = `
+  <section class="case-hero">
+    <div class="wrap">
+      <p class="case-hero__tab">Case study</p>
+      <div class="map">
+        <div class="case-hero__inner">
+          <div>
+            <h1>${p.title}</h1>
+            <p>${p.summary}</p>
+            <ul class="chips">${map(p.tags, t => `<li>${t}</li>`)}</ul>
+            <div class="hero__cta">
+              <a class="btn" href="#prototype">View Prototype ↓</a>
+              ${p.liveUrl ? `<a class="btn btn--ghost" href="${p.liveUrl}" target="_blank" rel="noopener">Visit Website ↗</a>` : ""}
+            </div>
+          </div>
+          <figure class="cover"><img src="${p.image}" alt="${p.previewLabel}"></figure>
+        </div>
+        <dl class="label">${map([["Role", d.role], ["Duration", d.duration], ["Tools", d.tools]], ([k, v]) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "")}</dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap case-body">
+      <section id="tentang" class="sheet">
+        <h2>About the Project</h2><p class="lead">${p.aboutProject}</p>
+        ${p.challengeGoal ? "" : `<h3>Goal</h3><p>${p.goal}</p>`}
+        <div class="duo">
+          <dl class="facts">${map([["Category", d.category], ["Industry", d.industry]], ([k, v]) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "")}</dl>
+          <div><h3>Services</h3><ul class="services">${map(p.services, s => `<li>${s}</li>`)}</ul></div>
+        </div>
+      </section>
+
+      ${p.challengeGoal?.goalText ? `
+      <section class="duo duo--ps">${[["left", "challenge"], ["right", "goalText"]].map(([side, text]) => `
+        <div class="pair__${side === "left" ? "problem" : "solution"}">
+          <small>${p.challengeGoal[side + "Badge"]}</small>
+          <h3>${p.challengeGoal[side + "Heading"]}</h3><p>${p.challengeGoal[text]}</p>
+        </div>`).join("")}
+      </section>` : p.challengeGoal ? `
+      <section class="duo">
+        <div class="statement"><h4>The challenge</h4><p>${p.challengeGoal.challenge}</p></div>
+        <div><h3>Design goals</h3><ul class="notes notes--goals">${map(p.challengeGoal.goals, g => `<li>${g}</li>`)}</ul></div>
+      </section>` : ""}
+
+      <section id="alur">
+        <h2>${p.designFlow.title || "Design &amp; Development Flow"}</h2><p>${p.designFlow.desc}</p>
+        ${p.designFlow.diagramImg
+          ? figure(p.designFlow.diagramImg, "", "", p.designFlow.diagramLabel)
+          : p.designFlow.steps?.length
+            ? `<ol class="steps">${map(p.designFlow.steps, s => `<li>${s}</li>`)}</ol>`
+            : ""}
+      </section>
+
+      <section id="proses">
+        <h2>Process Stages</h2>
+        <p>${p.phases.length} folders, in order. Pick one to read its contents below.</p>
+        <div class="folders" role="tablist" aria-label="Stages" style="--n:${p.phases.length}">${map(p.phases, (f, i) => {
+          const peek = f.blocks.map(b => b.img || b.images?.[0]?.img).find(Boolean);
+          return `
+          <button type="button" role="tab" class="folder" id="tab${i}" aria-controls="panel${i}" data-go="${i}">
+            <span class="folder__art" aria-hidden="true">
+              <span class="folder__paper">${peek ? `<img src="${peek}" alt="" onerror="this.remove()">` : ""}</span>
+              <span class="folder__front"><span class="folder__no">${String(i + 1).padStart(2, "0")}</span></span>
+            </span>
+            <span class="folder__name"><small>${f.step}</small>${f.title}</span>
+          </button>`;
+        })}
+        </div>
+        ${map(p.phases, (f, i) => `
+          <div class="panel" role="tabpanel" id="panel${i}" aria-labelledby="tab${i}" hidden>
+            <header><p>${f.step} · Folder ${i + 1} of ${p.phases.length}</p><h2>${f.title}</h2><p>${f.subtitle}</p></header>
+            ${map(f.blocks, b => `<div class="blk">${blocks[b.type]?.(b) ?? ""}</div>`)}
+            <div class="pager">
+              ${i ? `<button type="button" class="btn btn--small" data-go="${i - 1}">← ${p.phases[i - 1].title}</button>` : "<span></span>"}
+              ${i < p.phases.length - 1 ? `<button type="button" class="btn btn--small" data-go="${i + 1}">${p.phases[i + 1].title} →</button>` : ""}
+            </div>
+          </div>`)}
+      </section>
+
+      <section id="prototype" class="proto">
+        <h2>${p.prototypeCta.heading}</h2><p>${p.prototypeCta.desc}</p>
+        <div class="hero__cta">${map(p.prototypeCta.prototypes || [{ label: p.prototypeCta.buttonLabel, url: p.prototypeCta.figmaUrl }], x =>
+          `<a class="btn btn--light" href="${x.url.replace(/&/g, "&amp;")}" target="_blank" rel="noopener">${x.label}</a>`)}</div>
+      </section>
+  </div>`;
+
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  const open = n => tabs.forEach((t, i) => {
+    t.setAttribute("aria-selected", i === n);
+    t.tabIndex = i === n ? 0 : -1;
+    root.querySelector("#panel" + i).hidden = i !== n;
+  });
+  tabs.forEach((t, i) => t.onkeydown = e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    const n = (i + step + tabs.length) % tabs.length;
+    open(n); tabs[n].focus();
+  });
+  open(0);
+
+  root.addEventListener("click", e => {
+    const go = e.target.closest("[data-go]");
+    if (go) {
+      open(Number(go.dataset.go));
+      if (go.closest(".pager")) document.getElementById("proses").scrollIntoView();
+    }
+    const img = e.target.closest("[data-zoom]")?.querySelector("img");
+    if (img) {
+      const z = document.getElementById("zoom");
+      Object.assign(z.querySelector("img"), { src: img.src, alt: img.alt });
+      z.showModal();
+    }
+  });
+
+  // Replace missing images with placeholder text
+  root.querySelectorAll("img[data-ph]").forEach(img => img.onerror = () => {
+    const box = document.createElement("div");
+    box.className = "ph";
+    box.textContent = img.dataset.ph;
+    img.closest("button").replaceWith(box);
+  });
+
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}
+
+try {
+  render((await import(`./projects/${id}.js`))[id]);
+} catch (err) {
+  console.error(err);
+  root.innerHTML = `<p class="wrap">Project data failed to load. Make sure <code>projects/${id}.js</code> exists and the page is opened through a local server.</p>`;
+}
+</script>
+</body>
+</html>
