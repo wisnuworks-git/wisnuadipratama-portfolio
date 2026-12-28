@@ -345,7 +345,8 @@ body[data-project="lokality"] #zoom img{
 }
 
 /* ===== Hero editorial: semua proyek (.case-hero--editorial) ===== */
-.case-hero--editorial{padding:clamp(24px,5vw,56px)}
+.case-hero--editorial{position:relative;padding:clamp(24px,5vw,56px);padding-top:68px}
+.case-hero--editorial a.case-back{position:absolute;top:18px;left:max(clamp(14px,5vw,56px),calc((100% - 1080px)/2));background:#F8F6F0;border-color:#F8F6F0;color:#232d3b}
 .case-hero--editorial .ed-paper{
   position:relative;isolation:isolate;max-width:1080px;margin:0 auto;
   padding:clamp(24px,4vw,48px);padding-bottom:clamp(20px,3vw,32px);
@@ -382,7 +383,7 @@ body[data-project="lokality"] #zoom img{
 [data-project="lapor"] .case-hero--editorial .btn:not(.btn--ghost){background:var(--accent-alt);border-color:var(--accent-alt);color:#1E1E1E}
 
 @media (max-width:820px){
-  .case-hero--editorial{padding:20px 14px}
+  .case-hero--editorial{padding:68px 14px 20px}
   .case-hero--editorial .ed-paper{padding:22px 20px}
   .case-hero--editorial .ed-grid{grid-template-columns:minmax(0,1fr);gap:40px}
   .case-hero--editorial .ed-ledger{grid-template-columns:1fr}

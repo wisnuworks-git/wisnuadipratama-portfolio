@@ -7,12 +7,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="detail.css">
+<link rel="stylesheet" href="transition.css">
+<script src="transition.js"></script>
 </head>
 <body class="detail">
 <header class="site-header">
   <div class="site-header__inner">
     <a class="logo" href="index.html">Wisnu<span>.</span></a>
-    <a class="btn btn--small" href="index.html#projects">← Back to Projects</a>
   </div>
 </header>
 <main id="detail"></main>
@@ -84,6 +85,7 @@ const heroTitle = p => {
 };
 const editorialHero = (p, d, [no, meta] = heroBar[p.id] || [0, d.category || ""]) => `
   <section class="case-hero case-hero--editorial">
+    <a class="btn btn--small case-back" href="index.html#projects">← Back to Projects</a>
     <div class="ed-paper">
       <div class="ed-bar"><span>Project ${String(no).padStart(2, "0")} · Case Study</span><span>${meta}</span></div>
       <div class="ed-grid">
