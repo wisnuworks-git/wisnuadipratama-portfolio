@@ -826,12 +826,17 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,3.4rem);l
   transform-origin:left bottom;
   white-space:pre-line;
 }
-.suede-folder__sub{
+.suede-folder__origin{
   display:block;
-  font:italic 400 clamp(1rem,1.4vw,1.22rem)/1 var(--serif);
-  letter-spacing:.03em;
-  color:var(--folder-ink);
-  opacity:.78;
+  flex-shrink:0;
+  margin-top:10px;
+  overflow:hidden;
+  font:600 10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  color:rgba(255,255,255,.82);
 }
 .binder-item.is-suede[data-project-index="3"] .suede-folder__front{
   border-top-color:rgba(26,26,26,.28);
@@ -874,7 +879,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,3.4rem);l
   .suede-folder__front{padding:16px 20px 20px}
   .suede-folder__code{font-size:.56rem}
   .suede-folder__title{font-size:clamp(2.2rem,8vw,3.1rem);margin-bottom:6px}
-  .suede-folder__sub{font-size:.95rem}
+  .suede-folder__origin{margin-top:8px;font-size:9px}
   .suede-folder__tab{height:28px;top:-23px;padding:0 18px;font-size:.95rem}
 }
 @media (min-width:901px) and (max-width:1308px){

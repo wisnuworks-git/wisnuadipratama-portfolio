@@ -10,7 +10,7 @@ const projects = [
     secondaryColor: "#E65100",
     coverCode: "PROJECT 1|WIREFRAMES TO RESPONSIVE BUILD",
     coverTitle: "Lokality\nWebsite",
-    coverSub: "",
+    origin: "FREELANCE · LOKALITY",
     desc: "A company website designed and built end to end, from wireframes and a design system in Figma to a responsive site.",
     role: "UI/UX Designer & Website Developer",
     tags: ["Figma", "Design System", "HTML", "CSS", "JavaScript"],
@@ -27,7 +27,7 @@ const projects = [
     secondaryColor: "#0844B7",
     coverCode: "PROJECT 2|BOOKING TO ADMIN DASHBOARD",
     coverTitle: "Photobooth\nStudio",
-    coverSub: "",
+    origin: "INTERNSHIP @ KREAVOKS",
     desc: "A 25+ page responsive booking platform covering customer reservation flows and admin management dashboards designed at Kreavoks.",
     role: "UI/UX Designer Intern",
     tags: ["Figma", "User Flow", "Design System", "Prototyping"],
@@ -44,7 +44,7 @@ const projects = [
     secondaryColor: "#4B6959",
     coverCode: "PROJECT 3|BROWSE TO MARKETPLACE ORDER",
     coverTitle: "Rumah Talas\nBogor",
-    coverSub: "",
+    origin: "INTERNSHIP @ KREAVOKS",
     desc: "A 14+ page e-commerce website designed to streamline product browsing, checkout flow, and brand storytelling.",
     role: "UI/UX Designer Intern",
     tags: ["Figma", "E-Commerce", "Wireframing", "Prototyping"],
@@ -61,7 +61,7 @@ const projects = [
   secondaryColor: "#1A1A1A",
   coverCode: "PROJECT 4|DISCOVERY TO TICKET BOOKING",
   coverTitle: "Festix\nTicketing",
-  coverSub: "",
+  origin: "MSIB INDEPENDENT STUDY @ CELERATES",
   desc: "A concert and festival ticketing website combining event discovery, booking and a music community.",
   role: "UI/UX Designer & Web Developer",
   tags: ["Figma", "HTML", "CSS", "JavaScript", "Node.js"],
@@ -78,7 +78,7 @@ const projects = [
     secondaryColor: "#D3D3D3",
     coverCode: "PROJECT 5|FILTER TO CLEAR CHECKOUT",
     coverTitle: "KickZ\nMobile App",
-    coverSub: "",
+    origin: "BOOTCAMP @ MYSKILL",
     desc: "A mobile shoe marketplace designed to streamline catalog browsing, size filtering, and a clear checkout flow.",
     role: "UI/UX Designer",
     tags: ["Figma", "Mobile App", "Design System", "Prototyping"],
@@ -95,7 +95,7 @@ const projects = [
     secondaryColor: "#FF8144",
     coverCode: "PROJECT 6|LAB REPORTING TO FOLLOW-UP",
     coverTitle: "LAPOR\nMobile App",
-    coverSub: "",
+    origin: "ACADEMIC PROJECT · UNESA",
     desc: "An Android app for managing computer lab maintenance at FEB UNESA, streamlining issue reporting, monitoring, and follow-up.",
     role: "UI/UX Designer & Front-end Support",
     tags: ["Figma", "Android App", "Design System", "Prototyping"],
@@ -112,7 +112,7 @@ const projects = [
     secondaryColor: "#F5F5F5",
     coverCode: "PROJECT 7|CAMPUS MOBILITY & DAILY SERVICES",
     coverTitle: "NesaServe\nMobile App",
-    coverSub: "",
+    origin: "ACADEMIC PROJECT · UNESA",
     desc: "A campus mobility and services app prototype for UNESA students combining ride-hailing, food delivery, daily errands, and print delivery.",
     role: "UI Designer & UX Support",
     tags: ["Figma", "Mobile App", "Design System", "Prototyping"],
@@ -184,7 +184,7 @@ function renderProject(index) {
     binder.querySelector('.binder-item__label small')?.replaceChildren(binderProject.binderMeta);
     const suedeCode = binder.querySelector('.suede-folder__code');
     const suedeTitle = binder.querySelector('.suede-folder__title');
-    const suedeSub = binder.querySelector('.suede-folder__sub');
+    const suedeOrigin = binder.querySelector('.suede-folder__origin');
     if (suedeCode && binderProject.coverCode) {
       const archivalFolder = binder.querySelector('.suede-folder--archival');
       if (archivalFolder) {
@@ -200,7 +200,7 @@ function renderProject(index) {
       }
     }
     if (suedeTitle && binderProject.coverTitle) suedeTitle.textContent = binderProject.coverTitle;
-    if (suedeSub && binderProject.coverSub) suedeSub.textContent = binderProject.coverSub;
+    if (suedeOrigin) suedeOrigin.textContent = binderProject.origin;
   });
 
   quickNavItems.forEach((button) => {
