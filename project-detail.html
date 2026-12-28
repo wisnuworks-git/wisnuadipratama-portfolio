@@ -65,6 +65,43 @@ const blocks = {
     <ol class="notes">${map(b.outcomes, o => `<li><h4>${o.num}. ${o.title}</h4><p>${o.desc}</p></li>`)}</ol>`
 };
 
+// Hero editorial bersama untuk semua proyek. Nomor & kategori/tahun mengikuti script.js
+const heroBar = {
+  lokality: [1, "UI/UX & Web · 2025–2026"],
+  photobooth: [2, "Booking Platform · UI/UX · 2025"],
+  rumahtalas: [3, "E-Commerce · UI/UX · 2025"],
+  festix: [4, "Ticketing · UI/UX & Dev"],
+  kickz: [5, "Mobile App · UI/UX"],
+  lapor: [6, "Mobile App · UI/UX · 2024"],
+  nesaserve: [7, "Mobile App · UI/UX"]
+};
+
+// Baris kedua judul dicetak miring: "Mobile App", atau kata terakhir
+const heroTitle = p => {
+  if (p.id === "lokality") return "Lokality Website <em>Redesign &amp; Redevelopment</em>";
+  const m = p.title.match(/^(.+?)\s+(Mobile App|\S+)$/);
+  return m ? `${m[1]} <em>${m[2]}</em>` : p.title;
+};
+const editorialHero = (p, d, [no, meta] = heroBar[p.id] || [0, d.category || ""]) => `
+  <section class="case-hero case-hero--editorial">
+    <div class="ed-paper">
+      <div class="ed-bar"><span>Project ${String(no).padStart(2, "0")} · Case Study</span><span>${meta}</span></div>
+      <div class="ed-grid">
+        <div>
+          <h1>${heroTitle(p)}</h1>
+          <p>${p.summary}</p>
+          <ul class="ed-tags">${map(p.tags, t => `<li>${t}</li>`)}</ul>
+          <div class="hero__cta">
+            <a class="btn" href="#prototype">View Prototype ↓</a>
+            ${p.liveUrl ? `<a class="btn btn--ghost" href="${p.liveUrl}" target="_blank" rel="noopener">Visit Website ↗</a>` : ""}
+          </div>
+        </div>
+        <figure class="cover ed-cover"><img src="${p.image}" alt="${p.previewLabel}"></figure>
+      </div>
+      <dl class="ed-ledger">${map([["Role", d.role], ["Duration", d.duration], ["Tools", d.tools]], ([k, v]) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "")}</dl>
+    </div>
+  </section>`;
+
 function render(p) {
   document.title = `${p.title} — Wisnu`;
   document.body.dataset.project = p.id;
@@ -78,26 +115,7 @@ function render(p) {
   const d = p.details;
 
   root.innerHTML = `
-  <section class="case-hero">
-    <div class="wrap">
-      <p class="case-hero__tab">Case study</p>
-      <div class="map">
-        <div class="case-hero__inner">
-          <div>
-            <h1>${p.title}</h1>
-            <p>${p.summary}</p>
-            <ul class="chips">${map(p.tags, t => `<li>${t}</li>`)}</ul>
-            <div class="hero__cta">
-              <a class="btn" href="#prototype">View Prototype ↓</a>
-              ${p.liveUrl ? `<a class="btn btn--ghost" href="${p.liveUrl}" target="_blank" rel="noopener">Visit Website ↗</a>` : ""}
-            </div>
-          </div>
-          <figure class="cover"><img src="${p.image}" alt="${p.previewLabel}"></figure>
-        </div>
-        <dl class="label">${map([["Role", d.role], ["Duration", d.duration], ["Tools", d.tools]], ([k, v]) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "")}</dl>
-      </div>
-    </div>
-  </section>
+  ${editorialHero(p, d)}
 
   <div class="wrap case-body">
       <section id="tentang" class="sheet">
