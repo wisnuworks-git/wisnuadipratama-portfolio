@@ -70,8 +70,8 @@ export const lokality = {
           desc: "Two personas represent the target audience: Sari Wulandari (35), a health-conscious retail buyer, and Budi (35), a B2B catering business owner.",
           layout: "side-by-side",
           images: [
-            { label: "Retail buyer: Sari", img: "assets/lokality/UX%20Persona%20Sari.png", placeholder: "Persona placeholder: Sari, health-conscious retail buyer" },
-            { label: "B2B partner: Budi", img: "assets/lokality/UX%20Persona%20Budi.png", placeholder: "Persona placeholder: Budi, B2B catering business owner" }
+            { label: "Retail buyer: Sari", img: "assets/lokality/persona_sari.webp", placeholder: "Persona placeholder: Sari, health-conscious retail buyer" },
+            { label: "B2B partner: Budi", img: "assets/lokality/persona_budi.webp", placeholder: "Persona placeholder: Budi, B2B catering business owner" }
           ]
         },
         {
@@ -97,10 +97,10 @@ export const lokality = {
           heading: "User Flow",
           desc: "Four user flows map how visitors build trust, learn about Lokality's products, shop as retail customers and connect as prospective B2B partners.",
           images: [
-            { label: "Credibility flow", img: "assets/lokality/Flow%201_%20Credibility.png", placeholder: "User flow placeholder: Building brand credibility" },
-            { label: "Product information flow", img: "assets/lokality/Flow%202_%20Education.png", placeholder: "User flow placeholder: Exploring product information" },
-            { label: "Customer shopping flow", img: "assets/lokality/Flow%203_%20Customer%20Shopping.png", placeholder: "User flow placeholder: Retail customer shopping" },
-            { label: "B2B partnership flow", img: "assets/lokality/Flow%204_%20Prospective%20B2B%20Partner.png", placeholder: "User flow placeholder: B2B partnership inquiry" }
+            { label: "Credibility flow", img: "assets/lokality/flow_credibility.webp", placeholder: "User flow placeholder: Building brand credibility" },
+            { label: "Product information flow", img: "assets/lokality/flow_education.webp", placeholder: "User flow placeholder: Exploring product information" },
+            { label: "Customer shopping flow", img: "assets/lokality/flow_customer.webp", placeholder: "User flow placeholder: Retail customer shopping" },
+            { label: "B2B partnership flow", img: "assets/lokality/flow_partner.webp", placeholder: "User flow placeholder: B2B partnership inquiry" }
           ]
         },
         { type: "imageSlot", heading: "Low-Fidelity Wireframe", desc: "I developed the user flows into low-fidelity wireframes to validate page structure and content hierarchy before visual design.", img: "assets/lokality/lokality_wireframe.webp", placeholder: "Image placeholder: Low-fidelity wireframe" }
