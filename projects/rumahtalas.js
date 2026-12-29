@@ -58,7 +58,7 @@ export const rumahtalas = {
             { title: "Taro is not widely known", desc: "Before buying, users want to know what taro is and why its products make a good Bogor souvenir." }
           ]
         },
-        { type: "imageSlot", heading: "User Persona", desc: "Rani (28, office worker and online gift buyer) wants quick mobile browsing and clear pricing. Rizki (34, a visitor to Bogor looking for souvenirs) wants an authentic local story and store locations.", img: "assets/rumahtalas/persona.webp", placeholder: "Image placeholder: User personas (Rani & Rizki)" }
+        { type: "imageSlot", heading: "User Persona", desc: "Rani (28, office worker and online gift buyer) wants quick mobile browsing and clear pricing. Rizki (34, a visitor to Bogor looking for souvenirs) wants an authentic local story and store locations.", img: "assets/rumahtalas/persona_rumahtalas.webp", placeholder: "Image placeholder: User personas (Rani & Rizki)" }
       ]
     },
     {
@@ -84,8 +84,8 @@ export const rumahtalas = {
       step: "STAGE 03",
       title: "Information Architecture & User Flow",
       blocks: [
-        { type: "imageSlot", heading: "Information Architecture", desc: "The sitemap groups the website into four main pages: Home, Products (Catalogue, Search & Filter, Product Detail), About Us (Brand Story & Taro Information) and Contact (Store Information & Marketplace Links).", img: "assets/rumahtalas/ia.webp", placeholder: "Image placeholder: Information Architecture / Sitemap" },
-        { type: "imageSlot", heading: "User Flow", desc: "Two main flows were mapped: the purchase flow (Home → Browse Products → Product Detail → Click “Buy Now” → Choose Marketplace → Order Confirmed) and the brand information flow (Home → Brand Story → About Taro → Find the Nearest Store).", img: "assets/rumahtalas/user_flow.webp", placeholder: "Image placeholder: Customer purchase flow & brand information flow" }
+        { type: "imageSlot", heading: "Information Architecture", desc: "The sitemap groups the website into four main pages: Home, Products (Catalogue, Search & Filter, Product Detail), About Us (Brand Story & Taro Information) and Contact (Store Information & Marketplace Links).", img: "assets/rumahtalas/ia_rumahtalas.webp", placeholder: "Image placeholder: Information Architecture / Sitemap" },
+        { type: "imageSlot", heading: "User Flow", desc: "Two main flows were mapped: the purchase flow (Home → Browse Products → Product Detail → Click “Buy Now” → Choose Marketplace → Order Confirmed) and the brand information flow (Home → Brand Story → About Taro → Find the Nearest Store).", img: "assets/rumahtalas/user_flow_rumahtalas.webp", placeholder: "Image placeholder: Customer purchase flow & brand information flow" }
       ]
     },
     {
