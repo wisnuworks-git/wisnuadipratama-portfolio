@@ -90,15 +90,15 @@ export const festix = {
       step: "STAGE 03",
       title: "Ideate",
       blocks: [
-        { type: "imageSlot", heading: "Information Architecture", desc: "The Festix sitemap covers Home, Concert List, Search Results, Event Detail, Community, Blog, About Us, My Tickets and Profile. The admin area covers Admin Login, Profile, Event List, Orders, Order Detail and an Admin Dashboard for managing events and orders.", img: "assets/festix/ia.png", placeholder: "Image placeholder: Festix Information Architecture" },
+        { type: "imageSlot", heading: "Information Architecture", desc: "The Festix sitemap covers Home, Concert List, Search Results, Event Detail, Community, Blog, About Us, My Tickets and Profile. The admin area covers Admin Login, Profile, Event List, Orders, Order Detail and an Admin Dashboard for managing events and orders.", img: "assets/festix/ia_festix.webp", placeholder: "Image placeholder: Festix Information Architecture" },
         {
           type: "imageSlot",
           heading: "User Flow",
           desc: "The customer flow maps event search, ticket selection and booking. The admin flow covers event and order management.",
           layout: "side-by-side",
           images: [
-            { label: "Customer user flow", img: "assets/festix/user_flow_cust.png", placeholder: "Image placeholder: Customer user flow" },
-            { label: "Admin user flow", img: "assets/festix/user_flow_admin.png", placeholder: "Image placeholder: Admin user flow" }
+            { label: "Customer user flow", img: "assets/festix/userflow_customer_festix.webp", placeholder: "Image placeholder: Customer user flow" },
+            { label: "Admin user flow", img: "assets/festix/userflow_admin_festix.webp", placeholder: "Image placeholder: Admin user flow" }
           ]
         },
         { type: "imageSlot", heading: "Low-Fidelity Wireframe", desc: "Early layouts arranged the event list, event detail, ticket selection, booking and community views before visual styling, focusing on clear navigation, scannable event information and a simple booking flow.", img: "assets/festix/wirefarme.png", placeholder: "Image placeholder: Low-fidelity wireframe" }

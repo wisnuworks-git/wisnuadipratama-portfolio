@@ -121,21 +121,39 @@ export const lapor = {
     {
       step: "STAGE 03",
       title: "Information Architecture & User Flow",
-      subtitle: "Structuring app areas and the core reporting journey.",
+      subtitle: "Structuring app areas and the core user journeys.",
       blocks: [
         {
           type: "imageSlot",
           heading: "Information Architecture",
           desc: "Organized into four main areas: Home (Report an issue, Search labs, Account actions), Labs (Lab list, Equipment per lab, Maintenance list), Reports (Inbox, Report detail, Confirm or delete), and Equipment (Condition status, Edit or delete).",
-          img: "assets/lapor/ia.png",
+          img: "assets/lapor/ia_lapor.webp",
           placeholder: "Image placeholder: LAPOR Information Architecture"
         },
         {
           type: "imageSlot",
-          heading: "Core Reporting & Follow-Up Flow",
-          desc: "Maps the main journey from reporting to resolution (Login → Report issue → Fill form with lab, issue & photo → Submit → Staff reviews inbox → Confirm or delete), alongside supporting flows for searching labs and equipment.",
-          img: "assets/lapor/user_flow.png",
-          placeholder: "Image placeholder: Core Reporting Flow & Supporting Flows"
+          heading: "User Flow",
+          desc: "Three flows cover signing in, reporting and resolving a problem, and managing labs and equipment.",
+          images: [
+            {
+              img: "assets/lapor/userflow_authentication_lapor.webp",
+              label: "1. Authentication",
+              desc: "Signing in before using the app.",
+              placeholder: "Image placeholder: Authentication Flow"
+            },
+            {
+              img: "assets/lapor/userflow_maintain_lapor.webp",
+              label: "2. Reporting a Problem",
+              desc: "Report issue → Fill form with lab, issue & photo → Submit → Staff reviews inbox → Confirm or delete.",
+              placeholder: "Image placeholder: Reporting a Problem Flow"
+            },
+            {
+              img: "assets/lapor/userflow_reporting_lapor.webp",
+              label: "3. Manage Labs and Equipment",
+              desc: "Browse labs → View equipment per lab → Check condition and maintenance list → Edit or delete equipment.",
+              placeholder: "Image placeholder: Manage Labs and Equipment Flow"
+            }
+          ]
         }
       ]
     },

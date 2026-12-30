@@ -95,7 +95,7 @@ export const nesaserve = {
           heading: "User Persona",
           desc:
             "Represents NesaServe's primary audience: an undergraduate student living in a boarding house near campus who commutes between buildings while juggling classes, meals, errands, and printing—needing one unified platform with clear pickup points, ETAs, and pricing.",
-          img: "assets/nesaserve/persona.webp",
+          img: "assets/nesaserve/persona_nesaserve.webp",
           placeholder: "Image placeholder: NesaServe User Persona"
         }
       ]
@@ -157,16 +157,34 @@ export const nesaserve = {
           heading: "Information Architecture",
           desc:
             "Groups services, search, active orders, and account details into four main areas: Home (Service shortcuts, NesaServe News, Food recommendations), Search (Find merchants & locations, Recommendations, Merchant detail), Orders (Active orders, Order status & map, Order history), and Account (Profile, Saved locations, Login & settings).",
-          img: "assets/nesaserve/ia.webp",
+          img: "assets/nesaserve/ia_nesaserve.webp",
           placeholder: "Image placeholder: NesaServe Information Architecture"
         },
         {
           type: "imageSlot",
           heading: "User Flow",
           desc:
-            "Maps the main ordering journey (Login → Choose service → Set location or merchant → Confirm order → Track order → Done), including fallbacks when a location is missing or a driver/merchant is unavailable, plus supporting flows from Search to merchant details and Orders.",
-          img: "assets/nesaserve/userflow.webp",
-          placeholder: "Image placeholder: NesaServe Primary & Supporting User Flows"
+            "Three flows cover the main journey: signing in, choosing a service and ordering, then paying and tracking the order.",
+          images: [
+            {
+              img: "assets/nesaserve/flow_signin.webp",
+              label: "1. Sign In to the App",
+              desc: "Logging in before choosing a service.",
+              placeholder: "Image placeholder: Sign In Flow"
+            },
+            {
+              img: "assets/nesaserve/flow_service",
+              label: "2. Choose a Service and Order",
+              desc: "Choose service → Set location or merchant → Confirm order, with a fallback when the location is missing.",
+              placeholder: "Image placeholder: Choose Service and Order Flow"
+            },
+            {
+              img: "assets/nesaserve/flow_payment.webp",
+              label: "3. Pay and Track the Order",
+              desc: "Pay → Track driver or merchant progress → Order done.",
+              placeholder: "Image placeholder: Pay and Track Order Flow"
+            }
+          ]
         },
         {
           type: "imageSlot",
