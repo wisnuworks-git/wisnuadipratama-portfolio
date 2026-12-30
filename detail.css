@@ -350,7 +350,7 @@ body[data-project="lokality"] #zoom img{
 .case-hero--editorial .ed-paper{
   position:relative;isolation:isolate;max-width:1080px;margin:0 auto;
   padding:clamp(24px,4vw,48px);padding-bottom:clamp(20px,3vw,32px);
-  background:#F8F6F0 var(--noise);color:var(--ink);border-radius:5px;
+  background:#FFFFFF var(--noise);color:var(--ink);border-radius:5px;
   box-shadow:0 10px 30px rgba(0,0,0,.22);
 }
 .case-hero--editorial .ed-paper::before{

@@ -173,7 +173,7 @@ export const nesaserve = {
               placeholder: "Image placeholder: Sign In Flow"
             },
             {
-              img: "assets/nesaserve/flow_service",
+              img: "assets/nesaserve/flow_service.webp",
               label: "2. Choose a Service and Order",
               desc: "Choose service → Set location or merchant → Confirm order, with a fallback when the location is missing.",
               placeholder: "Image placeholder: Choose Service and Order Flow"
