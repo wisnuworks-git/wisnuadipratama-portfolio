@@ -11,7 +11,7 @@ export const lapor = {
   summary:
     "An Android app for managing computer lab maintenance at the Faculty of Economics and Business, Universitas Negeri Surabaya. It streamlines issue reporting, monitoring, and follow-up.",
   tags: ["UI/UX Design", "Mobile App Design", "Design System", "Prototyping"],
-  image: "assets/lapor/lapor.png",
+  image: "assets/lapor/lapor.webp",
   previewLabel: "LAPOR app cover",
   link: "project-detail.html?id=lapor",
 
@@ -166,7 +166,7 @@ export const lapor = {
           type: "imageSlot",
           heading: "Low-Fidelity Mobile Wireframes",
           desc: "Connects the Home, Report Form, Inbox, and Report Detail screens. The layout focuses on quick access when creating a report, compact and scannable inbox items, and clear confirm and delete actions on every report.",
-          img: "assets/lapor/lofi.png",
+          img: "assets/lapor/lofi.webp",
           placeholder: "Image placeholder: Low-Fidelity Wireframes (Home, Report Form, Inbox, Detail)"
         }
       ]
@@ -180,7 +180,7 @@ export const lapor = {
           type: "imageSlot",
           heading: "Typography, Color Palette & UI Components",
           desc: "Pairs Neue Plak Wide display headings with clean Poppins UI text. The palette uses Teal (#329999), Warm Orange (#FAA839), Coral (#FF8144), Off White (#F5F5F5), and Ink (#232323), along with reusable action buttons, form inputs, and lab tiles.",
-          img: "assets/lapor/design_system.png",
+          img: "assets/lapor/design_system.webp",
           placeholder: "Image placeholder: LAPOR Design System (Typography, Colors & Components)"
         }
       ]
@@ -194,7 +194,7 @@ export const lapor = {
           type: "imageSlot",
           heading: "High-Fidelity UI & Prototype",
           desc: "High-fidelity screens in the interactive Figma prototype bring together practical issue reporting, inbox follow-up, and lab equipment monitoring.",
-          img: "assets/lapor/hifi.png",
+          img: "assets/lapor/hifi.webp",
           placeholder: "Image placeholder: LAPOR High-Fidelity Mobile Screens"
         }
       ]
@@ -208,7 +208,7 @@ export const lapor = {
           type: "imageSlot",
           heading: "Functional Android App",
           desc: "In the final stage, the team implemented the LAPOR user interface as a functional Android app featuring reporting, lab search, and maintenance flows.",
-          img: "assets/lapor/implementation.png",
+          img: "assets/lapor/implementation.webp",
           placeholder: "Image placeholder: LAPOR Android Implementation",
           alt: "LAPOR Android implementation screens inside device mockups"
         }

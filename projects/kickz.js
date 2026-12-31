@@ -11,7 +11,7 @@ export const kickz = {
   summary:
     "A mobile marketplace app for shoe enthusiasts and shoppers. The project streamlines the shopping journey, from browsing the catalog and filtering by size to a clear, practical checkout.",
   tags: ["UI/UX Design", "Mobile App Design", "Design System", "Prototyping"],
-  image: "assets/kickz/kickz.png",
+  image: "assets/kickz/kickz.webp",
   previewLabel: "KickZ mobile app UI & mockup preview",
   link: "project-detail.html?id=kickz",
 
@@ -155,7 +155,7 @@ export const kickz = {
           type: "imageSlot",
           heading: "Typography, Color Palette & UI Components",
           desc: "Pairs Neue Plak display headings with clean Poppins UI text on an 8-point spacing rhythm. The palette uses KickZ Red (#FF0000), Gray (#5B5B5B), and Light Gray (#D3D3D3), with dark text, clear out-of-stock size states, and accessible action buttons.",
-          img: "assets/kickz/design_system.png",
+          img: "assets/kickz/design_system.webp",
           placeholder: "KickZ Design System (Typography, Colors & Components)"
         }
       ]
@@ -169,7 +169,7 @@ export const kickz = {
           type: "imageSlot",
           heading: "Low-Fidelity Mobile Flow",
           desc: "Low-fidelity wireframes validated every page layout and core feature, covering the Catalog, Product Detail, Cart, and Checkout screens.",
-          img: "assets/kickz/lofi.png",
+          img: "assets/kickz/lofi.webp",
           placeholder: "KickZ Low-Fidelity Wireframes (Catalog, Detail, Cart & Checkout)"
         }
       ]
@@ -183,14 +183,14 @@ export const kickz = {
           type: "imageSlot",
           heading: "High-Fidelity UI & Mobile Screens",
           desc: "High-fidelity screens apply KickZ's bold red-and-white visual identity across the mobile shopping prototype, connecting discovery, size selection, and checkout.",
-          img: "assets/kickz/hifi.png",
+          img: "assets/kickz/hifi.webp",
           placeholder: "KickZ High-Fidelity Mobile UI Screens"
         },
         {
           type: "imageSlot",
           heading: "App Mockup Preview",
           desc: "A preview of the KickZ home screen inside a mobile device mockup.",
-          img: "assets/kickz/mockup.png",
+          img: "assets/kickz/mockup.webp",
           placeholder: "KickZ mobile home screen in a phone mockup"
         }
       ]

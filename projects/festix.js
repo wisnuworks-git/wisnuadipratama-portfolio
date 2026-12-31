@@ -11,7 +11,7 @@ export const festix = {
 
   summary: "A concert and music festival ticketing website that brings event discovery, ticket booking, informative content and a music community into one platform.",
   tags: ["UI/UX Design", "Web Development", "Wireframing", "Design System", "Prototyping", "Dashboard Design"],
-  image: "assets/festix/festix.png",
+  image: "assets/festix/festix.webp",
   previewLabel: "Festix festival ticketing website cover",
   link: "project-detail.html?id=festix",
 
@@ -101,7 +101,7 @@ export const festix = {
             { label: "Admin user flow", img: "assets/festix/userflow_admin_festix.webp", placeholder: "Image placeholder: Admin user flow" }
           ]
         },
-        { type: "imageSlot", heading: "Low-Fidelity Wireframe", desc: "Early layouts arranged the event list, event detail, ticket selection, booking and community views before visual styling, focusing on clear navigation, scannable event information and a simple booking flow.", img: "assets/festix/wirefarme.png", placeholder: "Image placeholder: Low-fidelity wireframe" }
+        { type: "imageSlot", heading: "Low-Fidelity Wireframe", desc: "Early layouts arranged the event list, event detail, ticket selection, booking and community views before visual styling, focusing on clear navigation, scannable event information and a simple booking flow.", img: "assets/festix/wirefarme.webp", placeholder: "Image placeholder: Low-fidelity wireframe" }
       ]
     },
     {
@@ -123,11 +123,11 @@ export const festix = {
           heading: "High-Fidelity Website UI",
           desc: "The high-fidelity design covers the customer's event search and the admin dashboard for managing events and orders.",
           images: [
-            { label: "Customer website UI", img: "assets/festix/cust_hifi.png", placeholder: "Image placeholder: Festix customer website UI" },
-            { label: "Admin dashboard UI", img: "assets/festix/admin_hifi.png", placeholder: "Image placeholder: Festix admin dashboard UI" }
+            { label: "Customer website UI", img: "assets/festix/cust_hifi.webp", placeholder: "Image placeholder: Festix customer website UI" },
+            { label: "Admin dashboard UI", img: "assets/festix/admin_hifi.webp", placeholder: "Image placeholder: Festix admin dashboard UI" }
           ]
         },
-        { type: "webMockup", heading: "Website Mockup Preview", desc: "A desktop mockup of the Festix event discovery website.", img: "assets/festix/mockup.png", alt: "Festix festival ticketing website on a desktop mockup" }
+        { type: "webMockup", heading: "Website Mockup Preview", desc: "A desktop mockup of the Festix event discovery website.", img: "assets/festix/mockup.webp", alt: "Festix festival ticketing website on a desktop mockup" }
       ]
     },
     {
