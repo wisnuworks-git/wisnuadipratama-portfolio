@@ -922,3 +922,10 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,3.4rem);l
   .binder-item.is-suede[data-slot="active"]{width:44%;min-width:0;left:44px}
   .project-meta{font-size:.68rem;letter-spacing:.04em}
 }
+
+/* Hierarki section Background */
+#background .paper__title{font-weight:400;font-size:1.75rem}
+#background .list h4{font-family:var(--sans);font-weight:600;font-size:1rem;line-height:1.4}
+#background .skills dt{font-size:1rem}
+#background .list p,
+#background .skills dd{font-size:.9rem}
