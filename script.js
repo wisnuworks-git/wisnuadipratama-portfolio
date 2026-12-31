@@ -4,8 +4,6 @@ const projects = [
     shortTitle: "Lokality",
     title: "Lokality Website",
     meta: "PROJECT 1 · WEBSITE · UI/UX & DEV · 2025–2026",
-    binderMeta: "PROJECT 1 · WEBSITE",
-    binderImg: "assets/binder-lokality.png",
     primaryColor: "#689F38",
     secondaryColor: "#E65100",
     coverCode: "PROJECT 1|WIREFRAMES TO RESPONSIVE BUILD",
@@ -21,8 +19,6 @@ const projects = [
     shortTitle: "Photobooth",
     title: "Photobooth Studio",
     meta: "PROJECT 2 · BOOKING PLATFORM · UI/UX · 2025",
-    binderMeta: "PROJECT 2 · BOOKING",
-    binderImg: "assets/binder-photobooth.png",
     primaryColor: "#E91E63",
     secondaryColor: "#0844B7",
     coverCode: "PROJECT 2|BOOKING TO ADMIN DASHBOARD",
@@ -38,8 +34,6 @@ const projects = [
     shortTitle: "Rumah Talas",
     title: "Rumah Talas Bogor",
     meta: "PROJECT 3 · E-COMMERCE · UI/UX · 2025",
-    binderMeta: "PROJECT 3 · E-COMMERCE",
-    binderImg: "assets/binder-rumahtalas.png",
     primaryColor: "#1E442F",
     secondaryColor: "#4B6959",
     coverCode: "PROJECT 3|BROWSE TO MARKETPLACE ORDER",
@@ -52,28 +46,24 @@ const projects = [
     link: "project-detail.html?id=rumahtalas"
   },
   {
-  shortTitle: "Festix",
-  title: "Festix",
-  meta: "PROJECT 4 · TICKETING · UI/UX & DEV",
-  binderMeta: "PROJECT 4 · TICKETING",
-  binderImg: "assets/binder-lokality.png",
-  primaryColor: "#B88F00",
-  secondaryColor: "#1A1A1A",
-  coverCode: "PROJECT 4|DISCOVERY TO TICKET BOOKING",
-  coverTitle: "Festix\nTicketing",
-  origin: "MSIB INDEPENDENT STUDY @ CELERATES",
-  desc: "A concert and festival ticketing website combining event discovery, booking and a music community.",
-  role: "UI/UX Designer & Web Developer",
-  tags: ["Figma", "HTML", "CSS", "JavaScript", "Node.js"],
-  img: "assets/festix/festix.png",
-  link: "project-detail.html?id=festix"
-},
+    shortTitle: "Festix",
+    title: "Festix",
+    meta: "PROJECT 4 · TICKETING · UI/UX & DEV",
+    primaryColor: "#B88F00",
+    secondaryColor: "#1A1A1A",
+    coverCode: "PROJECT 4|DISCOVERY TO TICKET BOOKING",
+    coverTitle: "Festix\nTicketing",
+    origin: "MSIB INDEPENDENT STUDY @ CELERATES",
+    desc: "A concert and festival ticketing website combining event discovery, booking and a music community.",
+    role: "UI/UX Designer & Web Developer",
+    tags: ["Figma", "HTML", "CSS", "JavaScript", "Node.js"],
+    img: "assets/festix/festix.png",
+    link: "project-detail.html?id=festix"
+  },
   {
     shortTitle: "KickZ",
     title: "KickZ Mobile App",
     meta: "PROJECT 5 · MOBILE APP · UI/UX",
-    binderMeta: "PROJECT 5 · MOBILE APP",
-    binderImg: "assets/binder-lokality.png",
     primaryColor: "#D61F1F",
     secondaryColor: "#D3D3D3",
     coverCode: "PROJECT 5|FILTER TO CLEAR CHECKOUT",
@@ -89,8 +79,6 @@ const projects = [
     shortTitle: "LAPOR",
     title: "LAPOR Mobile App",
     meta: "PROJECT 6 · MOBILE APP · UI/UX · 2024",
-    binderMeta: "PROJECT 6 · MOBILE APP",
-    binderImg: "assets/binder-lokality.png",
     primaryColor: "#329999",
     secondaryColor: "#FF8144",
     coverCode: "PROJECT 6|LAB REPORTING TO FOLLOW-UP",
@@ -106,8 +94,6 @@ const projects = [
     shortTitle: "NesaServe",
     title: "NesaServe Mobile App",
     meta: "PROJECT 7 · MOBILE APP · UI/UX",
-    binderMeta: "PROJECT 7 · MOBILE APP",
-    binderImg: "assets/binder-lokality.png",
     primaryColor: "#1D4ED8",
     secondaryColor: "#F5F5F5",
     coverCode: "PROJECT 7|CAMPUS MOBILITY & DAILY SERVICES",
@@ -140,7 +126,6 @@ const $ = (id) => document.getElementById(id);
 const projectsSection = $('projects');
 const projectCarousel = $('projectCarousel');
 const projectSlide = $('projectSlide');
-const projectPreview = document.querySelector('.project-preview');
 const projectCopy = document.querySelector('.project-copy');
 const binderItems = [...document.querySelectorAll('.binder-item')];
 const quickNavItems = [...document.querySelectorAll('.project-quick-nav [data-project-index]')];
@@ -163,7 +148,7 @@ function renderProject(index) {
 
   projectsSection.style.setProperty('--project-color', project.primaryColor);
   projectsSection.style.setProperty('--project-accent', project.secondaryColor);
-  projectCarousel.classList.toggle('is-suede-active', current <= 6);
+  projectCarousel.classList.add('is-suede-active');
   $('p-meta').textContent = project.meta;
   $('p-title').textContent = project.title;
   $('p-desc').textContent = project.desc;
@@ -180,23 +165,16 @@ function renderProject(index) {
     binder.setAttribute('aria-label', `Open ${binderProject.title} project`);
     binder.setAttribute('aria-pressed', String(slot === 'active'));
     binder.tabIndex = slot === 'active' ? -1 : 0;
-    binder.querySelector('.binder-item__label > span')?.replaceChildren(binderProject.shortTitle);
-    binder.querySelector('.binder-item__label small')?.replaceChildren(binderProject.binderMeta);
     const suedeCode = binder.querySelector('.suede-folder__code');
     const suedeTitle = binder.querySelector('.suede-folder__title');
     const suedeOrigin = binder.querySelector('.suede-folder__origin');
     if (suedeCode && binderProject.coverCode) {
-      const archivalFolder = binder.querySelector('.suede-folder--archival');
-      if (archivalFolder) {
-        const [label, detail] = binderProject.coverCode.split('|', 2);
-        const labelElement = suedeCode.querySelector('.suede-folder__code-label');
-        const detailElement = suedeCode.querySelector('.suede-folder__code-detail');
-        if (labelElement && detailElement) {
-          labelElement.textContent = label;
-          detailElement.textContent = detail;
-        }
-      } else {
-        suedeCode.textContent = binderProject.coverCode;
+      const [label, detail] = binderProject.coverCode.split('|', 2);
+      const labelElement = suedeCode.querySelector('.suede-folder__code-label');
+      const detailElement = suedeCode.querySelector('.suede-folder__code-detail');
+      if (labelElement && detailElement) {
+        labelElement.textContent = label;
+        detailElement.textContent = detail;
       }
     }
     if (suedeTitle && binderProject.coverTitle) suedeTitle.textContent = binderProject.coverTitle;
@@ -225,29 +203,17 @@ async function showProject(index) {
   }
 
   const animations = [];
-  const wasSuede = current <= 6;
-  const willBeSuede = target <= 6;
   projectCarousel.setAttribute('aria-busy', 'true');
   projectSlide.setAttribute('aria-busy', 'true');
 
   try {
-    const outAnims = [];
-    if (!wasSuede) {
-      const previewOut = projectPreview.animate([
-        { opacity: 1, transform: 'translate(0, -50%) rotate(3.5deg) scale(1)' },
-        { opacity: 0, transform: 'translate(-18px, -50%) rotate(0deg) scale(.95)' }
-      ], { duration: 220, easing: 'ease-in', fill: 'both' });
-      animations.push(previewOut);
-      outAnims.push(previewOut.finished);
-    }
     const copyOut = projectCopy.animate([
       { opacity: 1, transform: 'translateY(0)' },
       { opacity: 0, transform: 'translateY(10px)' }
     ], { duration: 160, easing: 'ease-in', fill: 'both' });
     animations.push(copyOut);
-    outAnims.push(copyOut.finished);
 
-    await Promise.all(outAnims);
+    await copyOut.finished;
     animations.splice(0).forEach((animation) => animation.cancel());
     renderProject(target);
 
@@ -257,20 +223,7 @@ async function showProject(index) {
     ], { duration: 300, delay: 120, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
     animations.push(copyIn);
 
-    const inAnims = [copyIn.finished, wait(720)];
-    if (!willBeSuede) {
-      const previewIn = wait(140).then(() => {
-        const animation = projectPreview.animate([
-          { opacity: 0, transform: 'translate(-18px, -50%) rotate(0deg) scale(.95)' },
-          { opacity: 1, transform: 'translate(0, -50%) rotate(3.5deg) scale(1)' }
-        ], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
-        animations.push(animation);
-        return animation.finished;
-      });
-      inAnims.push(previewIn);
-    }
-
-    await Promise.all(inAnims);
+    await Promise.all([copyIn.finished, wait(720)]);
   } finally {
     animations.splice(0).forEach((animation) => animation.cancel());
     projectSlide.removeAttribute('aria-busy');
@@ -345,20 +298,6 @@ projectCarousel.addEventListener('click', (event) => {
 
 renderProject(0);
 
-(() => {
-  const scene = $('scene');
-  if (!scene || !matchMedia('(hover:hover)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  scene.addEventListener('pointermove', (e) => {
-    const r = scene.getBoundingClientRect();
-    scene.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5) * 2);
-    scene.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5) * 2);
-  });
-  scene.addEventListener('pointerleave', () => {
-    scene.style.setProperty('--mx', 0);
-    scene.style.setProperty('--my', 0);
-  });
-})();
-
 /* ===== Click email = copy ===== */
 const toast = $('toast');
 document.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
@@ -372,43 +311,32 @@ document.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
 
 /* ===== ID card follows the cursor slightly ===== */
 (() => {
-  const lanyard = document.getElementById('lanyard');
+  const lanyard = $('lanyard');
   const hero = document.querySelector('.hero');
-  if (!lanyard || !matchMedia('(hover:hover)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (!lanyard || !hero || !matchMedia('(hover:hover)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   let ready = false;
+  let rect = null;
+  let rafId = 0;
+  let latestX = 0;
+  let latestY = 0;
+  const updateRect = () => { rect = hero.getBoundingClientRect(); };
   lanyard.addEventListener('animationend', () => { ready = true; });
+  hero.addEventListener('pointerenter', updateRect);
+  addEventListener('resize', () => { rect = null; }, { passive: true });
+  addEventListener('scroll', () => { rect = null; }, { passive: true });
   hero.addEventListener('pointermove', (e) => {
     if (!ready) return;
-    const r = hero.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    lanyard.style.transform = `rotate(${x * 3}deg) translate(${x * 6}px, ${y * 5}px)`;
-  });
-  hero.addEventListener('pointerleave', () => { lanyard.style.transform = ''; });
-})();
-/* ===== Keep the project panel the same height for every project ===== */
-(function () {
-  const body = document.querySelector('.folder__body');
-  const section = document.querySelector('.section--projects');
-  if (!body || !section) return;
-
-  function equalize() {
-    const saved = current;
-    body.style.minHeight = '';
-    section.style.minHeight = '';
-    let maxBodyHeight = 0;
-    let maxSectionHeight = 0;
-    projects.forEach((_, i) => {
-      show(i);
-      maxBodyHeight = Math.max(maxBodyHeight, body.offsetHeight);
-      maxSectionHeight = Math.max(maxSectionHeight, section.offsetHeight);
+    if (!rect) updateRect();
+    latestX = (e.clientX - rect.left) / rect.width - 0.5;
+    latestY = (e.clientY - rect.top) / rect.height - 0.5;
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      lanyard.style.transform = `rotate(${latestX * 3}deg) translate(${latestX * 6}px, ${latestY * 5}px)`;
     });
-    show(saved);
-    body.style.minHeight = maxBodyHeight + 'px';
-    section.style.minHeight = maxSectionHeight + 'px';
-  }
-
-  let t;
-  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(equalize, 150); });
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(equalize);
+  });
+  hero.addEventListener('pointerleave', () => {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    lanyard.style.transform = '';
+  });
 })();

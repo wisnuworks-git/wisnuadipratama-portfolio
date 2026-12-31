@@ -179,7 +179,7 @@ export const nesaserve = {
               placeholder: "Image placeholder: Choose Service and Order Flow"
             },
             {
-              img: "assets/nesaserve/flow_payment.webp",
+              img: "assets/nesaserve/flow_payment_converted.webp",
               label: "3. Pay and Track the Order",
               desc: "Pay → Track driver or merchant progress → Order done.",
               placeholder: "Image placeholder: Pay and Track Order Flow"

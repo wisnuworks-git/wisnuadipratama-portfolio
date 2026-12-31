@@ -53,18 +53,34 @@
     frame.title = 'Case study';
     frame.src = href;
     document.body.appendChild(frame);
-    const ready = (async () => {
-      for (let t = 0; t < 150; t++) {
+    const ready = new Promise((resolve, reject) => {
+      let settled = false;
+      let observer = null;
+      const done = (fn, value) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        observer?.disconnect();
+        fn(value);
+      };
+      const timer = setTimeout(() => done(reject, new Error('case study did not load')), 3000);
+      const check = () => {
         const doc = frame.contentDocument;
         const img = doc?.querySelector('.ed-cover img');
-        if (img && doc.styleSheets.length) {
-          await Promise.race([Promise.all([img.decode().catch(() => {}), doc.fonts.ready]), wait(600)]);
-          return doc;
-        }
-        await wait(20);
-      }
-      throw new Error('case study did not load');
-    })();
+        if (!img || !doc.styleSheets.length) return false;
+        Promise.race([Promise.all([img.decode().catch(() => {}), doc.fonts.ready]), wait(600)])
+          .then(() => done(resolve, doc));
+        return true;
+      };
+      frame.addEventListener('load', () => {
+        if (check()) return;
+        const doc = frame.contentDocument;
+        if (!doc) return done(reject, new Error('case study did not load'));
+        observer = new MutationObserver(() => { check(); });
+        observer.observe(doc.documentElement, { childList: true, subtree: true });
+      }, { once: true });
+      frame.addEventListener('error', () => done(reject, new Error('case study failed to load')), { once: true });
+    });
     const item = { href, frame, ready };
     ready.catch(() => { frame.remove(); cache.delete(href); });
     cache.set(href, item);
