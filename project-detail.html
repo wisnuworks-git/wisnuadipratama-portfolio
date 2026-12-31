@@ -169,7 +169,7 @@ function render(p) {
         </div>
         ${map(p.phases, (f, i) => `
           <div class="panel" role="tabpanel" id="panel${i}" aria-labelledby="tab${i}" hidden>
-            <header><p>${f.step} · Folder ${i + 1} of ${p.phases.length}</p><h2>${f.title}</h2><p>${f.subtitle}</p></header>
+            <header><p>${f.step} · Folder ${i + 1} of ${p.phases.length}</p><h2>${f.title}</h2>${f.subtitle ? `<p>${f.subtitle}</p>` : ""}</header>
             ${map(f.blocks, b => `<div class="blk">${blocks[b.type]?.(b) ?? ""}</div>`)}
             <div class="pager">
               ${i ? `<button type="button" class="btn btn--small" data-go="${i - 1}">← ${p.phases[i - 1].title}</button>` : "<span></span>"}
