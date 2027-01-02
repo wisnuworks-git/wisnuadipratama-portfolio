@@ -87,7 +87,10 @@ const heroTitle = p => {
 };
 const editorialHero = (p, d, [no, meta] = heroBar[p.id] || [0, d.category || ""]) => `
   <section class="case-hero case-hero--editorial">
-    <a class="btn btn--small case-back" href="index.html#projects">← Back to Projects</a>
+    <a class="case-back" href="index.html#projects">
+      <span class="case-back__label">Back to Projects</span>
+      <span class="case-back__icon" aria-hidden="true">←</span>
+    </a>
     <div class="ed-paper">
       <div class="ed-bar"><span>Project ${String(no).padStart(2, "0")} · Case Study</span><span>${meta}</span></div>
       <div class="ed-grid">
@@ -169,6 +172,7 @@ function render(p) {
         </div>
         ${map(p.phases, (f, i) => `
           <div class="panel" role="tabpanel" id="panel${i}" aria-labelledby="tab${i}" hidden>
+            <span class="panel__tab" aria-hidden="true">${f.step}</span>
             <header><p>${f.step} · Folder ${i + 1} of ${p.phases.length}</p><h2>${f.title}</h2>${f.subtitle ? `<p>${f.subtitle}</p>` : ""}</header>
             ${map(f.blocks, b => `<div class="blk">${blocks[b.type]?.(b) ?? ""}</div>`)}
             <div class="pager">
